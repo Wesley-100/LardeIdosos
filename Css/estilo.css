@@ -1,0 +1,296 @@
+:root {
+    --tinta: #1f2a4d;
+    --jade: #17594d;
+    --ipe: #f4b81f;
+    --nevoa: #edf4f2
+}
+
+* {
+    box-sizing: border-box
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px
+}
+
+body {
+    margin: 0;
+    font: 18px/1.65 'Atkinson Hyperlegible', Verdana, sans-serif;
+    color: var(--tinta);
+    background: #fff
+}
+
+h1,
+h2,
+h3 {
+    font-family: 'Bricolage Grotesque', Verdana, sans-serif;
+    line-height: 1.12;
+    margin: 0 0 .6em
+}
+
+h1 {
+    font-size: clamp(2.3rem, 5.5vw, 4rem)
+}
+
+h2 {
+    font-size: clamp(1.7rem, 3.5vw, 2.5rem)
+}
+
+a {
+    color: var(--jade)
+}
+
+img {
+    max-width: 100%;
+    display: block
+}
+
+.wrap {
+    width: min(1120px, 100% - 40px);
+    margin-inline: auto
+}
+
+section {
+    padding-block: 56px
+}
+
+header {
+    position: sticky;
+    top: 0;
+    background: #fff;
+    border-bottom: 1px solid #dde6e4;
+    z-index: 5
+}
+
+.bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 12px
+}
+
+.marca {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font: 800 1.35rem 'Bricolage Grotesque', sans-serif;
+    text-decoration: none;
+    color: var(--tinta)
+}
+
+.marca img {
+    width: 44px
+}
+
+nav {
+    display: flex;
+    gap: 24px;
+    align-items: center
+}
+
+nav a:not(.btn) {
+    color: var(--tinta);
+    text-decoration: none
+}
+
+nav a:hover {
+    text-decoration: underline !important
+}
+
+.menu {
+    display: none
+}
+
+.btn {
+    display: inline-block;
+    font: 700 1rem 'Atkinson Hyperlegible', sans-serif;
+    background: var(--jade);
+    color: #fff;
+    border: 2px solid var(--jade);
+    border-radius: 40px;
+    padding: 11px 24px;
+    cursor: pointer;
+    text-decoration: none
+}
+
+.btn:hover {
+    filter: brightness(1.12)
+}
+
+.ipe {
+    background: var(--ipe);
+    border-color: var(--ipe);
+    color: var(--tinta)
+}
+
+.linha {
+    background: none;
+    color: var(--jade)
+}
+
+:focus-visible {
+    outline: 3px solid var(--ipe);
+    outline-offset: 3px
+}
+
+.hero,
+.duas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center
+}
+
+.lead {
+    font-size: 1.25rem
+}
+
+.arco {
+    border-radius: 999px 999px 16px 16px;
+    aspect-ratio: 4/5;
+    object-fit: cover;
+    width: 100%;
+    border-bottom: 12px solid var(--ipe)
+}
+
+.foto {
+    border-radius: 16px;
+    width: 100%
+}
+
+.faixa {
+    background: var(--nevoa)
+}
+
+.tres {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px
+}
+
+.caixa {
+    background: #fff;
+    border: 1px solid #d5e2df;
+    border-radius: 14px;
+    padding: 24px
+}
+
+.rotina {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px
+}
+
+.rotina li {
+    border-top: 4px solid var(--ipe);
+    padding-top: 12px
+}
+
+.rotina b {
+    display: block;
+    font-size: 1.8rem
+}
+
+figure {
+    margin-block: 56px
+}
+
+details {
+    border-bottom: 1px solid #d5e2df;
+    padding: 16px 0
+}
+
+summary {
+    font-weight: 700;
+    cursor: pointer
+}
+
+footer {
+    background: var(--tinta);
+    color: #fff;
+    padding: 56px 0 24px
+}
+
+footer a {
+    color: var(--ipe)
+}
+
+.copy {
+    font-size: .9rem;
+    margin-top: 32px
+}
+
+.topo {
+    text-align: center;
+    padding-bottom: 24px
+}
+
+.abas [aria-pressed=true] {
+    background: var(--jade);
+    color: #fff
+}
+
+input {
+    display: block;
+    width: 100%;
+    padding: 11px;
+    font: inherit;
+    border: 2px solid #9bb5af;
+    border-radius: 10px;
+    margin-bottom: 14px
+}
+
+.pix {
+    text-align: center;
+    padding-block: 24px
+}
+
+#qrcode {
+    display: none
+}
+
+#qrcode:not(:empty) {
+    width: 290px;
+    max-width: 100%;
+    margin: 0 auto 16px;
+    padding: 16px;
+    border: 2px solid var(--jade);
+    border-radius: 14px
+}
+
+#qrcode img,
+#qrcode canvas {
+    max-width: 100%;
+    height: auto
+}
+
+@media(max-width:860px) {
+
+    .hero,
+    .duas,
+    .tres,
+    .rotina {
+        grid-template-columns: 1fr
+    }
+
+    .menu {
+        display: block;
+        font: inherit;
+        padding: 8px 14px
+    }
+
+    nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        padding-top: 16px
+    }
+
+    nav.aberto {
+        display: flex
+    }
+}

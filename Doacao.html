@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Doar | Lar de idosos</title>
+    <link rel="icon" href="imagem/logo.svg">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="Css/estilo.css">
+</head>
+
+<body>
+    <header>
+        <div class="wrap bar"><a class="marca" href="index.html"><img src="imagem/logo.svg" alt="">Lar de idosos</a>
+            <button class="menu" type="button" aria-expanded="false">Menu</button>
+            <nav><a href="index.html#sobre">Quem somos</a><a href="index.html#cuidados">Cuidados</a><a
+                    href="index.html#rotina">Rotina</a><a href="index.html#duvidas">Dúvidas</a><a
+                    href="index.html#contato">Contato</a><a class="btn ipe" href="Doacao.html">Quero doar</a></nav>
+        </div>
+    </header>
+    <main>
+        <section class="wrap topo">
+            <h1>Como você quer ajudar?</h1>
+            <p class="lead">Doe um valor por Pix, entregue itens ou ofereça seu tempo.</p>
+            <p class="abas"><button type="button" id="dinheiro" class="btn linha" onclick="dinheiro()">Doação via
+                    Pix</button> <button type="button" id="item" class="btn linha" onclick="item()">Itens e
+                    serviços</button></p>
+        </section>
+        <section class="wrap" id="doar_dinheiro" style="display:none">
+            <div class="tres">
+                <article class="caixa">
+                    <h3>R$ 20,00</h3>
+                    <p>Ajuda nas refeições do dia.</p><button type="button" id="doarD" data-nome="Doacao20"
+                        data-preco="20.00" class="btn" onclick="Doacao(this)">Gerar Pix</button>
+                </article>
+                <article class="caixa">
+                    <h3>R$ 30,00</h3>
+                    <p>Ajuda na compra de suplementos.</p><button type="button" id="doarD" data-nome="Doacao30"
+                        data-preco="30.00" class="btn" onclick="Doacao(this)">Gerar Pix</button>
+                </article>
+                <article class="caixa">
+                    <h3>Outro valor</h3><label for="valor_input">Valor em reais</label>
+                    <input id="valor_input" type="number" min="0.01" step="0.01" placeholder="0,00">
+                    <button type="button" id="doarD" data-nome="Doacaolivre" class="btn" onclick="Doacao(this)">Gerar
+                        Pix</button>
+                </article>
+            </div>
+        </section>
+        <div class="wrap pix">
+            <div id="qrcode"></div><button type="button" id="copiar" class="btn" hidden>Copiar código Pix</button>
+        </div>
+        <section class="wrap" id="doar_item" style="display:none">
+            <div class="duas">
+                <div>
+                    <h2>Itens que recebemos</h2>
+                    <ul>
+                        <li>Alimentos não perecíveis</li>
+                        <li>Kits de primeiros socorros</li>
+                        <li>Cadeiras de rodas</li>
+                        <li>Bengalas e andadores</li>
+                        <li>Produtos de limpeza</li>
+                        <li>Produtos de higiene pessoal</li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Serviços voluntários</h2>
+                    <ul>
+                        <li>Limpeza do local</li>
+                        <li>Manutenção em geral</li>
+                        <li>Apoio em atividades físicas</li>
+                        <li>Auxílio em atividades diárias</li>
+                        <li>Atividades lúdicas e de interação</li>
+                    </ul>
+                </div>
+            </div>
+            <p class="caixa">Antes de trazer, combine a entrega pelo telefone (00) 0000-0000. Endereço: Rua das Acácias,
+                100, Bairro Exemplo.</p>
+        </section>
+    </main>
+    <footer id="contato">
+        <div class="wrap tres">
+            <div>
+                <h3>Lar de idosos</h3>
+                <p>Acolhimento, cuidado e companhia para a pessoa idosa.</p>
+            </div>
+            <div>
+                <h3>Endereço</h3>
+                <p>Rua das Acácias, 100, Bairro Exemplo<br>Cidade Fictícia, MG, 00000-000</p>
+            </div>
+            <div>
+                <h3>Fale conosco</h3>
+                <p>(00) 0000-0000<br><a href="mailto:contato@lardeidosos.example">contato@lardeidosos.example</a></p>
+            </div>
+        </div>
+        <p class="wrap copy">© 2027 Lar de idosos. Site demonstrativo com dados fictícios.</p>
+    </footer>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="Scripts/montapix.js"></script>
+    <script src="Scripts/qrcode.min.js"></script>
+    <script src="Scripts/Javascript.js"></script>
+    <script src="Scripts/ui.js"></script>
+</body>
+
+</html>
