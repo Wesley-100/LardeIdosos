@@ -3,7 +3,10 @@ m.onclick=()=>m.setAttribute('aria-expanded',n.classList.toggle('aberto'));
 const q=document.getElementById('qrcode');
 if(q){
   const c=document.getElementById('copiar');
-  new MutationObserver(()=>c.hidden=!q.children.length).observe(q,{childList:true});
+  // o botão só aparece se houver QR Code gerado e a aba Pix estiver aberta
+  const atualizar=()=>c.style.display=q.children.length&&q.style.display!=='none'?'':'none';
+  new MutationObserver(atualizar).observe(q,{childList:true,attributes:true,attributeFilter:['style']});
   c.onclick=()=>navigator.clipboard.writeText(q.title).then(()=>success('Código Pix copiado'),()=>erro('Não foi possível copiar'));
+  atualizar();
   dinheiro();
 }
